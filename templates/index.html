@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Daily task tracker{% endblock %}
+
+{% block content %}
+<form action="/add" method="post">
+    <input type="text" name="title" placeholder="What do you need to do?" required>
+    <button type="submit">Add</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        <input type="checkbox" {% if task[2] %}checked{% endif %}
+            onclick="window.location.href='/complete/{{ task[0] }}'">
+        <span class="task-name {% if task[2] %}completed{% endif %}">
+            {{ task[1] }}
+        </span>
+        <a href="/delete/{{ task[0] }}" class="action-btn">✕</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
